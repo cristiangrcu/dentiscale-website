@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #ffffff;
+  --color-fg: #000000;
+  --color-brand-blue: #097fff;
+  
+  --animate-marquee: marquee 25s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white text-black antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3 {
+    @apply tracking-tight font-bold;
+  }
+
+  .text-italics {
+    font-family: serif;
+    @apply italic font-medium;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .button-filled {
+    @apply px-6 py-3 bg-brand-blue text-white font-bold rounded-lg hover:brightness-110 shadow-[0_0_20px_rgba(9,127,255,0.3)] transition-all active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .button-outline {
+    @apply px-6 py-3 border-2 border-brand-blue text-brand-blue font-bold rounded-lg hover:bg-brand-blue/5 transition-all active:scale-95 flex items-center justify-center gap-2;
+  }
+}
